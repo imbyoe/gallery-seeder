@@ -32,7 +32,7 @@ final class SeedTests: XCTestCase {
         XCTAssertTrue(
             status == .authorized || status == .limited,
             "Photos add permission not granted (status: \(status.rawValue)). " +
-            "Grant it first: xcrun simctl privacy <udid> grant photos-add com.snapsweep.galleryseeder"
+            "Grant it first: xcrun simctl privacy <udid> grant photos-add com.galleryseeder.app"
         )
 
         var albumCollections: [String: PHAssetCollection] = [:]
