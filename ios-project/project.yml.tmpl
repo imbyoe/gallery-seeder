@@ -1,0 +1,48 @@
+name: GallerySeeder
+options:
+  bundleIdPrefix: com.snapsweep
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  GallerySeeder:
+    type: application
+    platform: iOS
+    sources:
+      - GallerySeeder
+    info:
+      path: GallerySeeder/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSPhotoLibraryUsageDescription: "Used locally to seed sample photos for screenshots."
+        NSPhotoLibraryAddUsageDescription: "Used locally to seed sample photos for screenshots."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapsweep.galleryseeder
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_ENTITLEMENTS: ""
+  GallerySeederTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - GallerySeederTests
+    dependencies:
+      - target: GallerySeeder
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  GallerySeeder:
+    build:
+      targets:
+        GallerySeeder: [run, test]
+        GallerySeederTests: [test]
+    test:
+      targets:
+        - GallerySeederTests
+      environmentVariables:
+        SEED_MANIFEST_PATH: "__SEED_MANIFEST_PATH__"

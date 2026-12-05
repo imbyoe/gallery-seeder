@@ -1,0 +1,11 @@
+node_modules/
+
+# downloaded photos + generated manifest
+/output/
+
+# generated Xcode project
+/ios-project/project.yml
+/ios-project/GallerySeeder.xcodeproj/
+/ios-project/DerivedData/
+
+.DS_Store

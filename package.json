@@ -1,0 +1,10 @@
+{
+  "name": "gallery-seeder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bloats the iOS Simulator / Android emulator photo library with realistic sample photos and albums, for taking promo screenshots that don't look empty.",
+  "type": "module",
+  "scripts": {
+    "seed": "node seed-gallery.mjs"
+  }
+}
